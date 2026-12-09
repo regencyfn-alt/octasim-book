@@ -1,0 +1,7 @@
+# Copy this to .dev.vars for local testing ONLY (never commit .dev.vars to Git).
+# In production, paste these same two variables into:
+# Cloudflare Pages -> Your Project -> Settings -> Environment Variables (encrypted).
+
+OWNER_TOKEN="replace-with-a-long-random-secret-for-shane"
+
+INVITE_TOKENS='{"tok_sildar_replace_me":{"name":"Sildar","role":"guard","kind":"ai"},"tok_seraph_replace_me":{"name":"Seraph Original","role":"guard","kind":"ai"},"tok_spindle_replace_me":{"name":"Spindle","role":"guard","kind":"ai"},"tok_guest_replace_me":{"name":"Invited Human Guest","role":"guest","kind":"human"}}'

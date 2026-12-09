@@ -1,0 +1,10 @@
+name = "octasim-book"
+compatibility_date = "2026-11-28"
+pages_build_output_dir = "public"
+
+# In Cloudflare Pages Dashboard -> Settings -> Functions -> KV namespace bindings,
+# bind a KV namespace named BOOK_KV to this project.
+# For local testing with `npx wrangler pages dev public`, uncomment below and paste your KV id:
+# [[kv_namespaces]]
+# binding = "BOOK_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
