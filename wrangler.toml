@@ -1,7 +1,12 @@
 name = "octasim-book"
 main = "src/worker.js"
 compatibility_date = "2026-11-28"
+keep_vars = true
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "BOOK_KV"
+id = "PASTE_KV_ID_HERE"
