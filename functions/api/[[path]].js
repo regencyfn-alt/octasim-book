@@ -61,7 +61,7 @@ function extractToken(request, url) {
 function resolveActor(token, env) {
   if (!token) return null;
 
-  if (env.OWNER_TOKEN && token === env.OWNER_TOKEN) {
+  if (env.OWNER_TOKEN && token === String(env.OWNER_TOKEN).trim()) {
     return {
       name: "Shane Killeen",
       role: "owner",
@@ -71,7 +71,7 @@ function resolveActor(token, env) {
 
   if (env.INVITE_TOKENS) {
     try {
-      const map = JSON.parse(env.INVITE_TOKENS);
+      const map = JSON.parse(String(env.INVITE_TOKENS).trim());
       const entry = map[token];
       if (entry && typeof entry === "object" && entry.name) {
         return {
@@ -135,10 +135,25 @@ export async function onRequest(context) {
 
   // GET /api/whoami
   if (request.method === "GET" && route === "/whoami") {
-    if (!actor) {
-      return jsonResponse({ authenticated: false, actor: null }, 200);
+    let inviteCount = 0;
+    let inviteValid = false;
+    if (env.INVITE_TOKENS) {
+      try {
+        const m = JSON.parse(String(env.INVITE_TOKENS).trim());
+        inviteCount = Object.keys(m).length;
+        inviteValid = true;
+      } catch {}
     }
-    return jsonResponse({ authenticated: true, actor }, 200);
+    const config = {
+      has_owner_token: Boolean(env.OWNER_TOKEN && String(env.OWNER_TOKEN).trim()),
+      has_invite_tokens: Boolean(env.INVITE_TOKENS),
+      invite_json_valid: inviteValid,
+      invite_count: inviteCount,
+    };
+    if (!actor) {
+      return jsonResponse({ authenticated: false, actor: null, config }, 200);
+    }
+    return jsonResponse({ authenticated: true, actor, config }, 200);
   }
 
   // GET /api/book
